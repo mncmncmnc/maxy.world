@@ -30,7 +30,7 @@ count, object density, zoom.
 ## Asset pipeline
 
 Source rips live in
-`~/Dropbox/a e s t h e t i c/~stuff-i-make/game sprites and assets/heroes 3
+`~/Dropbox/a e s t h e t i c/game sprites and assets/heroes 3
 sprites rm background shadow/`. The `bg` folder of the Terrains (v2) rip was
 converted with `convert_sprites_v3.py` there: pure cyan `#00FFFF` becomes
 transparent; the magenta shadow ramp `#FF00FF/#FF32FF/#FF64FF/#FF96FF`
@@ -96,3 +96,16 @@ dirt+sand art into dirt, exactly because dirt borders everything.
 - river deltas (`clrd{a|b|c|d}NN` in `landscape sprites/`, 3×3 tiles,
   trunk on the middle tile of the entry edge; clear rivers only)
 - kelp/flotsam water objects (`AVLklp`, `AVLflk`)
+
+## Settled decisions and known traps
+
+- Biome borders are settled: both sides draw their `d` fringes (the
+  game-style dirt seam), never sand seams between land biomes. Hard edges
+  and one-sided priority fringes were both tried and reverted; don't change
+  this again.
+- Default object density is 0.5, dialed down from the original dense look.
+- In this rip, an `s` suffix on per-terrain sprite families means swamp,
+  not sand. Biome fixes live as explicit prefix overrides in
+  `generate_manifest.py`. When an object shows up in the wrong biome, check
+  those overrides first and look at the source PNG before trusting the
+  existing mapping (`avlspit`, for example, is sand, not lava).
